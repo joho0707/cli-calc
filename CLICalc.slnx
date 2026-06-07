@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="CLICalc.vcxproj" />
+  <Project Path="CLICalc.vcxproj" Id="e04fbfc2-1791-4102-809e-d557714fda8f" />
 </Solution>

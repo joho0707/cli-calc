@@ -3,73 +3,55 @@
 std::string get_input()
 {
 	std::string buf{};
-	std::cout << "Enter opperation: ";
+	std::cout << "Enter operation: ";
 	std::getline(std::cin, buf);
 
 	return buf;
 }
 
-std::array<std::string, OPP_MAX_SIZE> split_to_array(const std::string& input)
+std::array<std::string, OP_MAX_SIZE> split_to_array(const std::string& input)
 {
-	std::array<std::string, OPP_MAX_SIZE> arr{};
+	std::array<std::string, OP_MAX_SIZE> arr{};
 	std::stringstream ss(input);
 	std::string item{};
 
-	auto i{ 0 };
-	while (std::getline(ss, item, ' ') && i < OPP_MAX_SIZE)
+	size_t i{ 0 };
+	while (std::getline(ss, item, ' ') && i < OP_MAX_SIZE)
 	{
-		arr[i++] = item;
+		if (!item.empty()) // skip empty inputs
+			arr[i++] = item;
 	}
+
+	if (i != 3)
+		throw std::invalid_argument("Expected format: NUMBER OPERAND NUMBER");
 
 	return arr;
 }
 
-
-OppType get_opp_type(const char opp)
+int perform_operation(std::array<std::string, OP_MAX_SIZE> op)
 {
-	OppType op{};
+	if (op[0].empty() || op[1].empty() || op[2].empty())
+		throw std::invalid_argument("Missing operand or operator.");
 
-	switch (opp) {
-	case '+':
-		op = OppType::ADDITION;
-		break;
-	case '-':
-		op = OppType::SUBTRACTION;
-		break;
-	case '*':
-		op = OppType::MULTIPLICATION;
-		break;
-	case '/':
-		op = OppType::DIVISION;
-		break;
-	default:
-		op = OppType::ADDITION;
-		break;
-	}
-
-	return op;
-}
-
-int perform_opp(std::array<std::string, OPP_MAX_SIZE> opp)
-{
-	int n0{ std::stoi(opp[0]) };
-
-	int n1{ std::stoi(opp[2]) };
-
-	OppType type = get_opp_type(*opp[1].c_str());
+	int n0{ std::stoi(op[0]) };
+	int n1{ std::stoi(op[2]) };
+	char operand{ *op[1].c_str() };
+	
+	if (operand == '/' && n1 == 0)
+		throw std::invalid_argument("Division by zero.");
 
 	int answer{ 0 };
-	switch (type) {
-	case OppType::ADDITION:
+	switch (operand) {
+	case '+':
 		answer = n0 + n1;
 		break;
-	case OppType::SUBTRACTION:
+	case '-':
 		answer = n0 - n1;
 		break;
-	case OppType::MULTIPLICATION:
+	case '*':
 		answer = n0 * n1;
 		break;
-	case OppType::DIVISION:
+	case '/':
 		answer = n0 / n1;
 		break;
 	}
