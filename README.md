@@ -1,1 +1,3 @@
 # CLICalc
+
+It's just a command line calculator app. Nothing too special...
